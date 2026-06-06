@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गणित अभ्यास - कक्षा 5 (Bilingual)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            transition: padding 0.3s ease;
+        }
+
+        /* --- फिक्स्ड टॉप हेडर --- */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #e8f4f8;
+            border-bottom: 2px solid #bdc3c7;
+            padding: 12px 20px;
+            box-sizing: border-box;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-line-1 {
+            display: flex;
+            justify-content: space-between;
+            max-width: 750px;
+            margin: 0 auto 8px auto;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .header-line-2 {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 16px;
+            font-weight: bold;
+            background: #fff3e0;
+            padding: 5px 15px;
+            border-radius: 6px;
+            border: 1px solid #ffe0b2;
+        }
+
+        /* --- फिक्स्ड बॉटम फुटर --- */
+        .fixed-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 15px 20px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+        }
+        .fixed-footer .btn-submit {
+            margin: 0;
+            max-width: 750px;
+        }
+
+        .quiz-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            padding: 30px;
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .mode-selection {
+            background: #eaf2f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #d4e6f1;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .mode-selection label {
+            margin: 0 15px;
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        .input-group input[type="number"] {
+            padding: 8px 15px;
+            font-size: 18px;
+            width: 100px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .category-grid label {
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        .category-grid input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+
+        .text-green { color: #27ae60; }
+        .text-red { color: #e74c3c; }
+        .text-purple { color: #8e44ad; }
+        .timer-red { color: #e74c3c; font-size: 16px;}
+        
+        .question-text {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: bold;
+            text-align: center;
+            background: #fdfefe;
+            padding: 20px;
+            border-left: 5px solid #3498db;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        /* --- Options Mode CSS --- */
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .option-btn {
+            background-color: #f4f6f7;
+            border: 2px solid #bdc3c7;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #34495e;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-btn:hover:not(:disabled) { background-color: #e0f7fa; border-color: #00bcd4; }
+        
+        /* --- Keypad Mode CSS --- */
+        .keypad-container {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .typed-answer-display {
+            background-color: #fdfefe;
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            height: 60px;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            overflow: hidden;
+            flex-direction: column;
+        }
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .key-btn {
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            padding: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #2c3e50;
+            transition: 0.2s;
+        }
+        .key-btn:active { background-color: #bdc3c7; }
+        .key-btn-danger { background-color: #e74c3c; color: white; border-color: #c0392b; }
+        .key-btn-danger:active { background-color: #c0392b; }
+        .keypad-submit {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .keypad-submit:disabled { background-color: #95a5a6; cursor: not-allowed; }
+        
+        .correct-ans { background-color: #2ecc71 !important; color: white !important; border-color: #27ae60 !important; }
+        .wrong-ans { background-color: #e74c3c !important; color: white !important; border-color: #c0392b !important; }
+
+        .btn-submit {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+        .btn-submit:hover:not(:disabled) { background-color: #2471a3; }
+        .btn-submit:disabled { background-color: #95a5a6; cursor: not-allowed; }
+        .hidden { display: none !important; }
+        
+        .wrong-table-container {
+            margin-top: 25px;
+            max-height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 16px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; position: sticky; top: 0; }
+        .score-highlight { font-size: 38px; color: #27ae60; font-weight: bold; margin: 10px 0; display: inline-block; }
+        
+        @media (max-width: 600px) {
+            .options { grid-template-columns: 1fr; }
+            .category-grid { grid-template-columns: 1fr 1fr; }
+            .header-line-1 { font-size: 15px; }
+            .header-line-2 { font-size: 14px; gap: 15px; flex-direction: column; align-items: center; padding: 5px;}
+        }
+    </style>
+</head>
+<body>
+
+<div id="fixed-header" class="fixed-header hidden">
+    <div class="header-line-1">
+        <span id="question-count">प्रश्न: 1 / 30</span>
+        <span class="text-green">✔️ सही: <span id="correct-count">0</span></span>
+        <span class="text-red">❌ गलत: <span id="wrong-count">0</span></span>
+    </div>
+    <div class="header-line-2">
+        <span class="text-purple">⏱️ कुल समय: <span id="total-live-time">00:00</span></span>
+        <span>⏳ शेष समय: <span id="time-left" class="timer-red">60</span>s</span>
+    </div>
+</div>
+
+<div class="quiz-container">
+    <div id="start-screen">
+        <h1>गणित अभ्यास क्विज़</h1>
+        <div class="subtitle">Math Practice Quiz (Class 5)</div>
+        
+        <div class="mode-selection">
+            <p style="margin-top: 0; margin-bottom: 10px;">उत्तर देने का तरीका चुनें / Answer Mode:</p>
+            <label><input type="radio" name="quiz-mode" value="options" checked> विकल्प (Options)</label>
+            <label><input type="radio" name="quiz-mode" value="keypad"> टाइपिंग कीपैड (Keypad)</label>
+        </div>
+        
+        <h3 style="color: #34495e; text-align: left; margin-bottom: 10px;">प्रश्न के प्रकार चुनें / Select Topics:</h3>
+        <div class="category-grid">
+            <label><input type="checkbox" class="cat-checkbox" value="add" checked> जोड़ (Addition)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="sub" checked> घटाव (Subtraction)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="mul" checked> गुणा (Multiplication)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="div" checked> भाग (Division)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="lcm" checked> ल.स. (LCM)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="hcf" checked> म.स. (HCF)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="frac" checked> भिन्न (Fractions)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="dec" checked> दशमलव (Decimals)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="ang" checked> कोण (Angles)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="peri" checked> परिमाप (Perimeter)</label>
+            <label><input type="checkbox" class="cat-checkbox" value="area" checked> क्षेत्रफल (Area)</label>
+        </div>
+
+        <div class="input-group">
+            <label for="num-questions"><strong>प्रश्नों की संख्या / No. of Questions: </strong></label><br>
+            <input type="number" id="num-questions" min="1" max="100" value="30">
+        </div>
+
+        <button class="btn-submit" style="margin-top: 20px;" onclick="startQuiz()">क्विज़ शुरू करें / Start Quiz</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <div id="question-text" class="question-text">प्रश्न यहाँ आएगा...</div>
+        
+        <div id="options-container" class="options hidden"></div>
+        
+        <div id="keypad-container" class="keypad-container hidden">
+            <div id="typed-answer-display" class="typed-answer-display"></div>
+            <div class="keypad-grid">
+                <button class="key-btn" onclick="typeKey('1')">1</button>
+                <button class="key-btn" onclick="typeKey('2')">2</button>
+                <button class="key-btn" onclick="typeKey('3')">3</button>
+                <button class="key-btn" onclick="typeKey('4')">4</button>
+                <button class="key-btn" onclick="typeKey('5')">5</button>
+                <button class="key-btn" onclick="typeKey('6')">6</button>
+                <button class="key-btn" onclick="typeKey('7')">7</button>
+                <button class="key-btn" onclick="typeKey('8')">8</button>
+                <button class="key-btn" onclick="typeKey('9')">9</button>
+                <button class="key-btn" onclick="typeKey('.')">.</button>
+                <button class="key-btn" onclick="typeKey('0')">0</button>
+                <button class="key-btn key-btn-danger" onclick="backspaceKey()">⌫</button>
+            </div>
+            <button id="keypad-submit-btn" class="keypad-submit" onclick="submitKeypadAnswer()">सबमिट करें / Submit</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <h1>क्विज़ समाप्त! / Quiz Finished!</h1>
+        <p style="font-size: 20px; color: #555;">कुल स्कोर / Total Score:</p>
+        <div class="score-highlight" id="final-score">0 / 0</div>
+        <p style="font-size: 20px; color: #8e44ad; font-weight: bold;">⏱️ लिया गया कुल समय: <span id="final-time">0 मिनट 0 सेकंड</span></p>
+        
+        <h3 style="color: #e74c3c; margin-top: 30px; text-align: left; display: none;" id="wrong-title">❌ गलत उत्तरों की सूची / List of Wrong Answers:</h3>
+        <div class="wrong-table-container hidden" id="wrong-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>प्रश्न / Question</th>
+                        <th>आपका जवाब / Your Ans</th>
+                        <th>सही जवाब / Correct Ans</th>
+                    </tr>
+                </thead>
+                <tbody id="wrong-table-body"></tbody>
+            </table>
+        </div>
+
+        <button class="btn-submit" style="margin-top: 20px;" onclick="location.reload()">फिर से खेलें / Play Again</button>
+    </div>
+</div>
+
+<div id="fixed-footer" class="fixed-footer hidden">
+    <button id="next-btn" class="btn-submit" onclick="nextQuestion()" disabled>अगला प्रश्न / Next Question</button>
+</div>
+
+<script>
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+    function lcm(a, b) { return (a * b) / gcd(a, b); }
+
+    function generateOptions(correctAns, isDecimal = false) {
+        let options = new Set([correctAns]);
+        let attempts = 0;
+        
+        while(options.size < 4 && attempts < 50) {
+            if (isDecimal) {
+                let offset = (Math.floor(Math.random() * 8) + 1) / 10;
+                let sign = Math.random() > 0.5 ? 1 : -1;
+                let wrong = parseFloat((parseFloat(correctAns) + offset * sign).toFixed(1));
+                if (wrong !== parseFloat(correctAns) && wrong > 0) options.add(wrong.toFixed(1));
+            } else {
+                let offset = (correctAns < 20) 
+                             ? Math.floor(Math.random() * 10) - 4 
+                             : Math.floor(Math.random() * 30) - 15;
+                if(offset !== 0 && (correctAns + offset) > 0) options.add(correctAns + offset);
+            }
+            attempts++;
+        }
+        let fallback = 1;
+        while(options.size < 4) {
+            let val = isDecimal ? parseFloat((parseFloat(correctAns) + fallback/10).toFixed(1)) : correctAns + fallback;
+            options.add(isDecimal ? val.toFixed(1) : val);
+            fallback++;
+        }
+        return Array.from(options).sort(() => Math.random() - 0.5);
+    }
+
+    function generateQuestions(total, selectedTypes) {
+        const pool = [];
+        for(let i=0; i<total; i++) {
+            let type = selectedTypes[Math.floor(Math.random() * selectedTypes.length)];
+            if (type === 'add') {
+                let a = Math.floor(Math.random() * 400) + 100; let b = Math.floor(Math.random() * 400) + 100;
+                pool.push({ q: `जोड़ें / Add:<br> ${a} + ${b} = ?`, ans: a+b, options: generateOptions(a+b) });
+            } else if (type === 'sub') {
+                let a = Math.floor(Math.random() * 500) + 400; let b = Math.floor(Math.random() * 300) + 50;
+                pool.push({ q: `घटाएँ / Subtract:<br> ${a} - ${b} = ?`, ans: a-b, options: generateOptions(a-b) });
+            } else if (type === 'mul') {
+                let a = Math.floor(Math.random() * 30) + 12; let b = Math.floor(Math.random() * 15) + 5;
+                pool.push({ q: `गुणा करें / Multiply:<br> ${a} × ${b} = ?`, ans: a*b, options: generateOptions(a*b) });
+            } else if (type === 'div') {
+                let b = Math.floor(Math.random() * 12) + 3; let ans = Math.floor(Math.random() * 25) + 10; let a = b * ans;
+                pool.push({ q: `भाग दें / Divide:<br> ${a} ÷ ${b} = ?`, ans: ans, options: generateOptions(ans) });
+            } else if (type === 'lcm') {
+                let a = Math.floor(Math.random() * 12) + 4; let b = Math.floor(Math.random() * 12) + 4; if(a === b) b++;
+                let ansLcm = lcm(a, b); pool.push({ q: `${a} और ${b} का LCM ज्ञात करें।<br>Find LCM of ${a} and ${b}.`, ans: ansLcm, options: generateOptions(ansLcm) });
+            } else if (type === 'hcf') {
+                let factor = Math.floor(Math.random() * 8) + 3; let m1 = Math.floor(Math.random() * 5) + 2; let m2 = Math.floor(Math.random() * 5) + 2; if(m1 === m2) m2++;
+                let ansHcf = gcd(factor*m1, factor*m2); pool.push({ q: `${factor*m1} और ${factor*m2} का HCF ज्ञात करें।<br>Find HCF of ${factor*m1} and ${factor*m2}.`, ans: ansHcf, options: generateOptions(ansHcf) });
+            } else if (type === 'frac') {
+                let den = Math.floor(Math.random() * 8) + 3; let ans = Math.floor(Math.random() * 15) + 5; let num = Math.floor(Math.random() * (den - 1)) + 1; 
+                let totalVal = (ans * den) / num; if(totalVal % 1 !== 0) { num = 1; totalVal = ans * den; }
+                pool.push({ q: `${totalVal} का ${num}/${den} भाग ज्ञात करें।<br>Find ${num}/${den} of ${totalVal}.`, ans: ans, options: generateOptions(ans) });
+            } else if (type === 'dec') {
+                let a = (Math.floor(Math.random() * 90) + 10) / 10; let b = (Math.floor(Math.random() * 90) + 10) / 10; let ansDec = (a + b).toFixed(1);
+                pool.push({ q: `दशमलव जोड़ें / Add Decimals:<br> ${a.toFixed(1)} + ${b.toFixed(1)} = ?`, ans: ansDec, options: generateOptions(ansDec, true) });
+            } else if (type === 'ang') {
+                let a = Math.floor(Math.random() * 50) + 40; let b = Math.floor(Math.random() * 50) + 40; let ansAng = 180 - a - b;
+                pool.push({ q: `एक त्रिभुज के दो कोण ${a}° और ${b}° हैं। तीसरा कोण ज्ञात करें।<br>Two angles are ${a}° and ${b}°. Find 3rd angle.`, ans: ansAng, options: generateOptions(ansAng) });
+            } else if (type === 'peri') {
+                let l = Math.floor(Math.random() * 20) + 10; let w = Math.floor(Math.random() * 10) + 5; let ansPeri = 2 * (l + w);
+                pool.push({ q: `लंबाई ${l}cm, चौड़ाई ${w}cm है। परिमाप ज्ञात करें।<br>L=${l}cm, W=${w}cm. Find perimeter.`, ans: ansPeri, options: generateOptions(ansPeri) });
+            } else if (type === 'area') {
+                let l = Math.floor(Math.random() * 15) + 10; let w = Math.floor(Math.random() * 10) + 5; let ansArea = l * w;
+                pool.push({ q: `लंबाई ${l}cm, चौड़ाई ${w}cm है। क्षेत्रफल ज्ञात करें।<br>L=${l}cm, W=${w}cm. Find area.`, ans: ansArea, options: generateOptions(ansArea) });
+            }
+        }
+        return pool;
+    }
+
+    let selectedQuestions = [];
+    let currentQuestionIndex = 0;
+    let correctAnswersCount = 0;
+    let wrongAnswersCount = 0;
+    let timeLeft = 60;
+    let questionTimerInterval;
+    let globalTimerInterval;
+    let totalSecondsElapsed = 0;
+    let TOTAL_QUESTIONS = 0;
+    let isAnswered = false;
+    let wrongList = [];
+    let currentMode = "options"; // 'options' or 'keypad'
+    let typedAnswerValue = "";
+
+    function formatTime(totalSecs) {
+        let m = Math.floor(totalSecs / 60); let s = totalSecs % 60;
+        return `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+    }
+
+    function startQuiz() {
+        // Get Mode
+        const modeRadio = document.querySelector('input[name="quiz-mode"]:checked');
+        currentMode = modeRadio.value;
+
+        const checkboxes = document.querySelectorAll('.cat-checkbox:checked');
+        const selectedTypes = Array.from(checkboxes).map(cb => cb.value);
+
+        if(selectedTypes.length === 0) { alert("कृपया कम से कम एक विषय चुनें! / Please select at least one topic!"); return; }
+
+        let inputVal = document.getElementById("num-questions").value;
+        TOTAL_QUESTIONS = parseInt(inputVal);
+        if (isNaN(TOTAL_QUESTIONS) || TOTAL_QUESTIONS < 1) { alert("कृपया सही संख्या दर्ज करें / Please enter valid number"); return; }
+
+        selectedQuestions = generateQuestions(TOTAL_QUESTIONS, selectedTypes);
+        
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        
+        document.getElementById("fixed-header").classList.remove("hidden");
+        document.getElementById("fixed-footer").classList.remove("hidden");
+        document.body.style.paddingTop = "120px";
+        document.body.style.paddingBottom = "100px";
+        
+        globalTimerInterval = setInterval(() => {
+            totalSecondsElapsed++;
+            document.getElementById("total-live-time").innerText = formatTime(totalSecondsElapsed);
+        }, 1000);
+
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        clearInterval(questionTimerInterval);
+        timeLeft = 60;
+        isAnswered = false;
+        document.getElementById("next-btn").disabled = true;
+        
+        document.getElementById("time-left").innerText = timeLeft;
+        document.getElementById("question-count").innerText = `प्रश्न: ${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+        document.getElementById("correct-count").innerText = correctAnswersCount;
+        document.getElementById("wrong-count").innerText = wrongAnswersCount;
+
+        const qData = selectedQuestions[currentQuestionIndex];
+        document.getElementById("question-text").innerHTML = qData.q;
+
+        if (currentMode === "options") {
+            document.getElementById("options-container").classList.remove("hidden");
+            document.getElementById("keypad-container").classList.add("hidden");
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            qData.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn"; btn.innerText = opt;
+                btn.onclick = () => selectOption(btn, opt);
+                optionsContainer.appendChild(btn);
+            });
+        } else {
+            document.getElementById("options-container").classList.add("hidden");
+            document.getElementById("keypad-container").classList.remove("hidden");
+            
+            // Reset Keypad Display
+            typedAnswerValue = "";
+            let display = document.getElementById("typed-answer-display");
+            display.innerText = "";
+            display.className = "typed-answer-display"; // remove colors
+            document.getElementById("keypad-submit-btn").disabled = false;
+        }
+
+        startQuestionTimer();
+    }
+
+    // --- Keypad Functions ---
+    function typeKey(char) {
+        if (isAnswered) return;
+        if (char === '.' && typedAnswerValue.includes('.')) return;
+        if (typedAnswerValue.length > 8) return; // limit length
+        typedAnswerValue += char;
+        document.getElementById("typed-answer-display").innerText = typedAnswerValue;
+    }
+
+    function backspaceKey() {
+        if (isAnswered) return;
+        typedAnswerValue = typedAnswerValue.slice(0, -1);
+        document.getElementById("typed-answer-display").innerText = typedAnswerValue;
+    }
+
+    function submitKeypadAnswer() {
+        if (isAnswered) return;
+        if (typedAnswerValue === "") {
+            alert("कृपया उत्तर टाइप करें! / Please type an answer!");
+            return;
+        }
+        isAnswered = true;
+        clearInterval(questionTimerInterval);
+        document.getElementById("keypad-submit-btn").disabled = true;
+
+        const qData = selectedQuestions[currentQuestionIndex];
+        let display = document.getElementById("typed-answer-display");
+
+        if (Number(typedAnswerValue) === Number(qData.ans)) {
+            display.classList.add("correct-ans");
+            correctAnswersCount++;
+        } else {
+            display.classList.add("wrong-ans");
+            display.innerHTML = `❌ ${typedAnswerValue} <br><span style="font-size:16px;">सही: ${qData.ans}</span>`;
+            wrongAnswersCount++;
+            wrongList.push({ q: qData.q, userAns: typedAnswerValue, correctAns: qData.ans });
+        }
+
+        document.getElementById("correct-count").innerText = correctAnswersCount;
+        document.getElementById("wrong-count").innerText = wrongAnswersCount;
+        document.getElementById("next-btn").disabled = false;
+    }
+
+    // --- Options Function ---
+    function selectOption(btn, answer) {
+        if (isAnswered) return;
+        isAnswered = true;
+        clearInterval(questionTimerInterval);
+        
+        const qData = selectedQuestions[currentQuestionIndex];
+        const allBtns = document.querySelectorAll(".option-btn");
+        allBtns.forEach(b => b.disabled = true);
+
+        if (Number(answer) === Number(qData.ans)) {
+            btn.classList.add("correct-ans");
+            correctAnswersCount++;
+        } else {
+            btn.classList.add("wrong-ans");
+            wrongAnswersCount++;
+            wrongList.push({ q: qData.q, userAns: answer, correctAns: qData.ans });
+            
+            allBtns.forEach(b => {
+                if (Number(b.innerText) === Number(qData.ans)) b.classList.add("correct-ans");
+            });
+        }
+        document.getElementById("correct-count").innerText = correctAnswersCount;
+        document.getElementById("wrong-count").innerText = wrongAnswersCount;
+        document.getElementById("next-btn").disabled = false;
+    }
+
+    // --- Common Timer Logic ---
+    function startQuestionTimer() {
+        questionTimerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById("time-left").innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(questionTimerInterval);
+                timeOutHandler();
+            }
+        }, 1000);
+    }
+
+    function timeOutHandler() {
+        if (isAnswered) return;
+        isAnswered = true;
+        wrongAnswersCount++;
+        const qData = selectedQuestions[currentQuestionIndex];
+        wrongList.push({ q: qData.q, userAns: "Time Out", correctAns: qData.ans });
+
+        if (currentMode === "options") {
+            const allBtns = document.querySelectorAll(".option-btn");
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (Number(b.innerText) === Number(qData.ans)) b.classList.add("correct-ans");
+            });
+        } else {
+            let display = document.getElementById("typed-answer-display");
+            display.classList.add("wrong-ans");
+            display.innerHTML = `⏱️ Time Out <br><span style="font-size:16px;">सही: ${qData.ans}</span>`;
+            document.getElementById("keypad-submit-btn").disabled = true;
+        }
+
+        document.getElementById("wrong-count").innerText = wrongAnswersCount;
+        document.getElementById("next-btn").disabled = false;
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < TOTAL_QUESTIONS) { loadQuestion(); } 
+        else { showResult(); }
+    }
+
+    function showResult() {
+        clearInterval(questionTimerInterval);
+        clearInterval(globalTimerInterval); 
+        
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+        
+        document.getElementById("fixed-header").classList.add("hidden");
+        document.getElementById("fixed-footer").classList.add("hidden");
+        document.body.style.paddingTop = "20px";
+        document.body.style.paddingBottom = "20px";
+        
+        document.getElementById("final-score").innerText = `${correctAnswersCount} / ${TOTAL_QUESTIONS}`;
+        
+        const m = Math.floor(totalSecondsElapsed / 60); const s = totalSecondsElapsed % 60;
+        document.getElementById("final-time").innerText = `${m} मिनट ${s} सेकंड`;
+
+        if (wrongList.length > 0) {
+            document.getElementById("wrong-title").style.display = "block";
+            document.getElementById("wrong-table-container").classList.remove("hidden");
+            const tbody = document.getElementById("wrong-table-body");
+            wrongList.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td style="font-size: 14px;">${item.q}</td><td style="color: #e74c3c; font-weight: bold;">${item.userAns}</td><td style="color: #27ae60; font-weight: bold;">${item.correctAns}</td>`;
+                tbody.appendChild(tr);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
